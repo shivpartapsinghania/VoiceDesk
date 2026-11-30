@@ -6,7 +6,7 @@ import { validateBackupStructure } from './backup-validation.mjs';
 const pool=createPool(); const uid=()=>crypto.randomUUID(); const clean=(v:unknown,n=160)=>typeof v==='string'?v.trim().slice(0,n):'';
 const fail=(res:Response,status:number,msg:string)=>res.status(status).json({error:msg});
 async function bizScope(user:string,businessId?:string){const r=await pool.query(`select b.id,m.role from businesses b join business_memberships m on m.business_id=b.id and m.user_uid=$1 and m.status='active' where ($2::text is null or b.id=$2) order by (b.created_by_uid=$1) desc,b.created_at limit 1`,[user,businessId??null]);if(!r.rows[0])throw Object.assign(new Error('Business access denied'),{status:403});return r.rows[0] as {id:string;role:string};}
-const wrap=(fn:(req:AuthRequest,res:Response)=>Promise<void>)=>async(req:AuthRequest,res:Response)=>{try{await fn(req,res)}catch(e:any){console.error('Finance API',e);fail(res,e?.status||500,e?.status?e.message:'Finance API request failed')}};
+const wrap=(fn:(req:AuthRequest,res:Response)=>Promise<unknown>)=>async(req:AuthRequest,res:Response)=>{try{await fn(req,res)}catch(e:any){console.error('Finance API',e);fail(res,e?.status||500,e?.status?e.message:'Finance API request failed')}};
 async function audit(c:any,b:string,u:string,event:string,entity:string,entityId:string,detail:any){await c.query('insert into vd_audit_events(id,business_id,actor_uid,event_type,entity_type,entity_id,detail) values($1,$2,$3,$4,$5,$6,$7)',[uid(),b,u,event,entity,entityId,JSON.stringify(detail??{})]);}
 export function registerFinanceApi(app:Express){
  app.use('/api/finance',requireAuth);

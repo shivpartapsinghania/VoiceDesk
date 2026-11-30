@@ -824,8 +824,8 @@ app.post('/api/copilot/chat', requireAuth, rateLimitUser(12, 60_000, 'copilot-ch
       shop: state.shop.name, metrics: state.metrics,
       salesRecords: tx.filter(t => t.type !== 'settlement' && t.type !== 'reversal' && t.status !== 'reversed').slice(-40).map(t => ({ date: t.createdAt, amount: t.totalAmount, paid: t.paidAmount, credit: t.udhaarAmount, paymentMode: t.paymentMode, customer: t.customerName, description: t.description.slice(0, 160) })),
       customerCredit: state.customers.filter(c => c.outstandingUdhaar > 0).slice(0, 30).map(c => ({ name: c.name, outstanding: c.outstandingUdhaar })),
-      inventory: state.inventory.slice(0, 60).map(i => ({ name: i.name, quantity: i.stockQty, lowStockThreshold: i.lowStockThreshold, unit: i.unit, price: i.sellingPrice })),
-      expenses: state.expenses.slice(-30).map(e => ({ date: e.createdAt, amount: e.amount, category: e.category, note: e.description.slice(0, 100) })),
+      inventory: state.inventory.slice(0, 60).map(i => ({ name: i.name, quantity: i.stockQty, lowStockThreshold: i.lowStockThreshold, unit: i.unit, price: i.unitPrice })),
+      expenses: (state.expenses ?? []).slice(-30).map(e => ({ date: e.createdAt, amount: e.amount, category: e.category, note: e.description.slice(0, 100) })),
     };
     const ai = getAiClient();
     const response = await withTimeout(callWithTransientRetry(() => ai.models.generateContent({
@@ -895,7 +895,8 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
     res.status(413).json({ error: 'Request payload is too large.' });
     return;
   }
-  if (error instanceof SyntaxError && error.status === 400) {
+  const syntaxStatus = (err as { status?: number } | null)?.status;
+  if (err instanceof SyntaxError && syntaxStatus === 400) {
     res.status(400).json({ error: 'Request body must contain valid JSON.' });
     return;
   }
