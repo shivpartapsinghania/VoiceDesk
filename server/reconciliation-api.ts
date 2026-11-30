@@ -5,7 +5,7 @@ import { requireAuth, type AuthRequest } from '../src/middleware/auth.ts';
 import { validDateRange } from './reconciliation-utils.mjs';
 const pool=createPool(); const id=()=>crypto.randomUUID(); const text=(v:unknown,n=180)=>typeof v==='string'?v.trim().slice(0,n):'';
 const error=(res:Response,s:number,m:string)=>res.status(s).json({error:m});
-const wrap=(fn:(req:AuthRequest,res:Response)=>Promise<unknown>)=>async(req:AuthRequest,res:Response)=>{try{await fn(req,res)}catch(e:any){console.error('Reconciliation API',e);error(res,e?.status||500,e?.status?e.message:'Reconciliation request failed')}};
+const wrap=(fn:(req:AuthRequest,res:Response)=>Promise<unknown>):((req:AuthRequest,res:Response)=>void)=>(req,res)=>{void (async()=>{try{await fn(req,res)}catch(e:any){console.error('Reconciliation API',e);error(res,e?.status||500,e?.status?e.message:'Reconciliation request failed')}})();};
 async function scope(uid:string,bid?:string){const q=await pool.query(`select b.id,m.role from businesses b join business_memberships m on m.business_id=b.id and m.user_uid=$1 and m.status='active' where ($2::text is null or b.id=$2) order by (b.created_by_uid=$1) desc,b.created_at limit 1`,[uid,bid??null]);if(!q.rowCount)throw Object.assign(new Error('Business access denied'),{status:403});return q.rows[0] as {id:string;role:string};}
 const manager=(role:string)=>['owner','manager'].includes(role);
 export function registerReconciliationApi(app:Express){
