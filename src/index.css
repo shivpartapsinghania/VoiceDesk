@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -237,3 +238,171 @@
 .vd-button-primary:hover:not(:disabled) { background:#1e293b; }
 .vd-button-primary:active:not(:disabled) { transform:scale(.985); }
 .vd-button-primary:disabled { opacity:.45; cursor:not-allowed; }
+
+/* ===== VoiceDesk Visual Refresh ===== */
+:root {
+  --vd-canvas: #f4f7ff;
+  --vd-surface: #ffffff;
+  --vd-surface-muted: #eef3ff;
+  --vd-border: #dfe7f5;
+  --vd-border-subtle: #edf1f8;
+  --vd-accent: #6366f1;
+  --vd-accent-hover: #4f46e5;
+  --vd-accent-soft: #eef2ff;
+  --vd-radius-card: 16px;
+}
+
+html {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(99,102,241,.075), transparent 35%),
+    radial-gradient(ellipse at 100% 0%, rgba(14,165,233,.07), transparent 30%),
+    var(--vd-canvas);
+}
+
+body {
+  background: transparent;
+}
+
+button, a, input, textarea, select {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(1.025);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(99,102,241,.22);
+  outline-offset: 2px;
+}
+
+input, textarea, select {
+  max-width: 100%;
+}
+
+[class*="rounded-xl"][class*="border"],
+[class*="rounded-2xl"][class*="border"] {
+  border-color: var(--vd-border);
+}
+
+[class*="shadow-sm"] {
+  box-shadow: 0 2px 8px rgba(30, 64, 175, .035);
+}
+
+[class*="bg-white"][class*="border"] {
+  box-shadow:
+    0 1px 2px rgba(15,23,42,.025),
+    0 5px 20px rgba(30,64,175,.035);
+}
+
+.vd-pressable:hover:not(:disabled) {
+  box-shadow: 0 4px 14px rgba(99,102,241,.12);
+}
+
+.vd-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,.13);
+}
+
+.vd-button-primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1 55%, #0ea5e9);
+  box-shadow: 0 3px 12px rgba(79,70,229,.15);
+}
+
+.vd-button-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4338ca, #4f46e5 55%, #0284c7);
+  box-shadow: 0 5px 16px rgba(79,70,229,.22);
+}
+
+::selection {
+  background: rgba(99,102,241,.17);
+}
+
+@media (max-width: 640px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  button {
+    min-height: 36px;
+  }
+
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [class*="rounded-xl"][class*="border"]:hover {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+}
+
+
+/* VoiceDesk Premium Visual Upgrade */
+:root {
+  --vd-canvas: #f5f7fb;
+  --vd-surface: #ffffff;
+  --vd-surface-muted: #f1f5f9;
+  --vd-border: #e3e8f2;
+  --vd-border-subtle: #edf1f7;
+  --vd-text-primary: #172033;
+  --vd-text-secondary: #526079;
+  --vd-text-muted: #78859a;
+  --vd-accent: #0d9488;
+  --vd-accent-hover: #0f766e;
+  --vd-accent-soft: #e7f8f5;
+  --vd-radius-card: 18px;
+  --vd-radius-control: 11px;
+}
+
+html, body {
+  background: var(--vd-canvas);
+  color: var(--vd-text-primary);
+}
+
+button, [role="button"], a, input, select, textarea {
+  transition: background-color .18s ease, color .18s ease,
+  border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+input:focus, textarea:focus, select:focus, .vd-input:focus {
+  outline: none;
+  border-color: #5b9eeb !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.13) !important;
+}
+
+.vd-button-primary {
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  box-shadow: 0 5px 16px rgba(13,148,136,.18);
+}
+
+.vd-button-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #115e59, #0f766e);
+}
+
+.vd-voice-surface {
+  background: radial-gradient(ellipse at 15% 0%, rgba(45,212,191,.12), transparent 45%), #0f172a;
+}
+
+::selection {
+  background: rgba(13,148,136,.18);
+}
+
+:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+}

@@ -142,7 +142,7 @@ app.get('/api/state', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.post('/api/businesses', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/businesses', requireAuth, rateLimitUser(10, 60_000, 'business-create'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const body = (req.body ?? {}) as {
@@ -170,7 +170,7 @@ app.post('/api/businesses', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.post('/api/businesses/clear-demo', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/businesses/clear-demo', requireAuth, rateLimitUser(3, 60_000, 'demo-clear'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const state = await clearDemoRecordsForUser(
@@ -350,7 +350,7 @@ app.post('/api/commands/parse-stream', requireAuth, rateLimitUser(12, 60_000, 'c
   }
 });
 
-app.post('/api/transactions', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/transactions', requireAuth, rateLimitUser(60, 60_000, 'transaction-write'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const body = (req.body ?? {}) as Partial<CreateTransactionInput>;
@@ -422,7 +422,7 @@ app.post('/api/transactions', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.post('/api/transactions/:id/reverse', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/transactions/:id/reverse', requireAuth, rateLimitUser(10, 60_000, 'transaction-reverse'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const idParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
@@ -448,7 +448,7 @@ app.post('/api/transactions/:id/reverse', requireAuth, async (req: AuthRequest, 
   }
 });
 
-app.post('/api/customers', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/customers', requireAuth, rateLimitUser(60, 60_000, 'customer-create'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const body = (req.body ?? {}) as { name?: unknown; phone?: unknown };
@@ -476,7 +476,7 @@ app.post('/api/customers', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.patch('/api/customers/:id', requireAuth, async (req: AuthRequest, res) => {
+app.patch('/api/customers/:id', requireAuth, rateLimitUser(60, 60_000, 'customer-update'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const idParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
@@ -500,7 +500,7 @@ app.patch('/api/customers/:id', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.post('/api/inventory', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/inventory', requireAuth, rateLimitUser(60, 60_000, 'inventory-create'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const body = (req.body ?? {}) as {
@@ -552,7 +552,7 @@ app.post('/api/inventory', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.patch('/api/inventory/:id', requireAuth, async (req: AuthRequest, res) => {
+app.patch('/api/inventory/:id', requireAuth, rateLimitUser(60, 60_000, 'inventory-update'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const idParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
@@ -669,7 +669,7 @@ app.patch('/api/inventory/:id', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.post('/api/inventory/:id/adjust', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/inventory/:id/adjust', requireAuth, rateLimitUser(60, 60_000, 'inventory-adjust'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const idParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
@@ -721,7 +721,7 @@ app.post('/api/inventory/:id/adjust', requireAuth, async (req: AuthRequest, res)
   }
 });
 
-app.post('/api/expenses', requireAuth, async (req: AuthRequest, res) => {
+app.post('/api/expenses', requireAuth, rateLimitUser(60, 60_000, 'expense-write'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const body = (req.body ?? {}) as {
@@ -773,7 +773,7 @@ app.post('/api/expenses', requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-app.patch('/api/settings', requireAuth, async (req: AuthRequest, res) => {
+app.patch('/api/settings', requireAuth, rateLimitUser(30, 60_000, 'settings-update'), async (req: AuthRequest, res) => {
   try {
     const actor = resolveActor(req);
     const body = (req.body ?? {}) as {

@@ -971,6 +971,7 @@ export default function App() {
   }, [modalTransaction, customers]);
 
   const pageTitleMap: Record<NavTab, string> = {
+    suite: 'Business Productivity Suite',
     overview: 'Command Center',
     'voice-studio': 'Voice AI Studio',
     transactions: 'Transactions',
