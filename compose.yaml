@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SQL_DB_NAME:-voicedesk}
+      POSTGRES_USER: ${SQL_USER:-voicedesk_app}
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:?Set SQL_PASSWORD in .env}
+    ports:
+      - "${SQL_PORT:-5432}:5432"
+    volumes:
+      - voicedesk_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SQL_USER:-voicedesk_app} -d ${SQL_DB_NAME:-voicedesk}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SQL_HOST: postgres
+      SQL_PORT: 5432
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - "${PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  voicedesk_pg:

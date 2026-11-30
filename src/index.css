@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* VoiceDesk Surface & Canvas Tokens */
+  --vd-canvas: #F8F8F6;
+  --vd-surface: #FFFFFF;
+  --vd-surface-muted: #F1F1EE;
+  --vd-border: #E2E8F0;
+  --vd-border-subtle: #F1F5F9;
+
+  /* Deep Ink Dark Voice Studio Tokens */
+  --vd-ink-canvas: #0F172A;
+  --vd-ink-surface: #172136;
+  --vd-ink-border: #26334D;
+  --vd-ink-text: #F8FAFC;
+  --vd-ink-muted: #94A3B8;
+
+  /* Typography Ink */
+  --vd-text-primary: #0F172A;
+  --vd-text-secondary: #475569;
+  --vd-text-muted: #64748B;
+
+  /* Semantic & Accent Tokens */
+  --vd-accent: #0D9488;
+  --vd-accent-hover: #0F766E;
+  --vd-accent-soft: #F0FDFA;
+  --vd-success: #16A34A;
+  --vd-warning: #D97706;
+  --vd-danger: #DC2626;
+
+  /* Elevation & Motion */
+  --vd-radius-card: 12px;
+  --vd-radius-control: 8px;
+  --vd-ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --vd-duration-fast: 160ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--vd-text-primary);
+    background-color: var(--vd-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.vd-voice-surface {
+  background-color: var(--vd-ink-canvas);
+  color: var(--vd-ink-text);
+  border-color: var(--vd-ink-border);
+  letter-spacing: 0.005em;
+}
+
+/* Purposeful, restrained motion primitives (compositor-only) */
+@keyframes vd-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vd-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vd-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vd-drawer-in {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vd-popover-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vd-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vd-orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 0.62;
+  }
+}
+
+@keyframes vd-orb-ripple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.vd-animate-view {
+  animation: vd-fade-up 200ms var(--vd-ease-settle) both;
+}
+
+.vd-animate-backdrop {
+  animation: vd-backdrop-in 160ms ease-out both;
+}
+
+.vd-animate-dialog {
+  animation: vd-dialog-in 210ms var(--vd-ease-settle) both;
+}
+
+.vd-animate-drawer {
+  animation: vd-drawer-in 220ms var(--vd-ease-settle) both;
+}
+
+.vd-animate-popover {
+  animation: vd-popover-in 150ms var(--vd-ease-settle) both;
+}
+
+.vd-animate-toast {
+  animation: vd-toast-in 220ms var(--vd-ease-settle) both;
+}
+
+.vd-orb-breathe {
+  animation: vd-orb-breathe 4.2s ease-in-out infinite;
+}
+
+.vd-orb-ripple {
+  animation: vd-orb-ripple 1.8s var(--vd-ease-settle) infinite;
+}
+
+.vd-pressable {
+  transition:
+    transform 120ms var(--vd-ease-settle),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.vd-pressable:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #voicedesk-printable-receipt,
+  #voicedesk-printable-receipt * {
+    visibility: visible;
+  }
+  #voicedesk-printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* Retail Operations form controls */
+.vd-input { width:100%; min-width:0; border:1px solid #dbe2ea; background:#fff; color:#0f172a; border-radius:10px; padding:10px 12px; font-size:13px; outline:none; transition:border-color 140ms ease, box-shadow 140ms ease; }
+.vd-input:focus { border-color:#0d9488; box-shadow:0 0 0 3px rgba(13,148,136,.12); }
+.vd-input::placeholder { color:#94a3b8; }
+.vd-button-primary { width:100%; border-radius:10px; background:#0f172a; color:#fff; padding:10px 13px; font-size:13px; font-weight:600; transition:background 140ms ease, transform 120ms ease; }
+.vd-button-primary:hover:not(:disabled) { background:#1e293b; }
+.vd-button-primary:active:not(:disabled) { transform:scale(.985); }
+.vd-button-primary:disabled { opacity:.45; cursor:not-allowed; }

@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateBulkReview} from '../server/sync-review-validation.mjs';
+test('bulk review accepts a bounded explicit decision and unique IDs',()=>assert.equal(validateBulkReview({decision:'approve',ids:['operation-123','operation-456']}).valid,true));
+test('bulk review rejects invalid decision',()=>assert.equal(validateBulkReview({decision:'execute',ids:['operation-123']}).valid,false));
+test('bulk review rejects empty and over-limit lists',()=>{assert.equal(validateBulkReview({decision:'reject',ids:[]}).valid,false);assert.equal(validateBulkReview({decision:'reject',ids:Array.from({length:51},(_,i)=>`operation-${i}`)}).valid,false)});
+test('bulk review rejects duplicate ids',()=>assert.equal(validateBulkReview({decision:'approve',ids:['operation-123','operation-123']}).valid,false));
+test('bulk review rejects extra fields and malformed ids',()=>assert.equal(validateBulkReview({decision:'reject',ids:['x'],force:true}).valid,false));
+import fs from 'node:fs';
+import path from 'node:path';
+test('bulk-review API uses business scope, transaction, audit log and no execution',()=>{const api=fs.readFileSync(path.join(process.cwd(),'server/sync-api.ts'),'utf8');assert.match(api,/\/api\/sync-queue\/bulk-review/);assert.match(api,/begin/);assert.match(api,/for update/);assert.match(api,/bulk_reviewed/);assert.match(api,/executionAvailable:false/);assert.match(api,/Owner or manager role required/);});
+test('conflict summary endpoint is business scoped and read only',()=>{const api=fs.readFileSync(path.join(process.cwd(),'server/sync-api.ts'),'utf8');assert.match(api,/\/api\/sync-queue\/conflicts\/summary/);assert.match(api,/status='conflict'/);assert.match(api,/reviewRequired/);});

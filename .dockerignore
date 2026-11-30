@@ -1,0 +1,14 @@
+.git
+node_modules
+.env
+.env.*
+!.env.example
+dist
+coverage
+*.zip
+.DS_Store
+# Credentials and private keys must never enter the build context.
+*service-account*.json
+firebase-admin.json
+*.pem
+*.key

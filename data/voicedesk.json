@@ -1,0 +1,343 @@
+{
+  "shop": {
+    "name": "Sharma Kirana & General Store",
+    "ownerName": "Ramesh Sharma",
+    "city": "Jaipur, Rajasthan",
+    "phone": "+91 98291 00412",
+    "gstin": "08AABCS1429B1ZS",
+    "receiptNote": "Thank you for shopping with us. Please settle khata balances monthly.",
+    "voiceLang": "en-IN"
+  },
+  "nextReceiptSeq": 106,
+  "customers": [
+    {
+      "id": "cust_mohan",
+      "name": "Mohan Kumar",
+      "phone": "+91 98290 41205",
+      "totalPurchased": 1450,
+      "totalPaid": 1000,
+      "outstandingUdhaar": 450,
+      "transactionCount": 2,
+      "lastTransactionAt": "2026-11-27T16:45:49.415Z",
+      "createdAt": "2026-11-14T16:45:49.415Z"
+    },
+    {
+      "id": "cust_sunita",
+      "name": "Sunita Devi",
+      "phone": "+91 97821 33094",
+      "totalPurchased": 2150,
+      "totalPaid": 1500,
+      "outstandingUdhaar": 650,
+      "transactionCount": 1,
+      "lastTransactionAt": "2026-11-28T14:45:49.415Z",
+      "createdAt": "2026-11-07T16:45:49.415Z"
+    },
+    {
+      "id": "cust_rajesh",
+      "name": "Rajesh Traders",
+      "phone": "+91 94140 88210",
+      "totalPurchased": 4800,
+      "totalPaid": 4800,
+      "outstandingUdhaar": 0,
+      "transactionCount": 1,
+      "lastTransactionAt": "2026-11-28T12:45:49.415Z",
+      "createdAt": "2026-10-29T16:45:49.415Z"
+    },
+    {
+      "id": "cust_vikram",
+      "name": "Vikram Patel",
+      "phone": "+91 99281 19450",
+      "totalPurchased": 1920,
+      "totalPaid": 1100,
+      "outstandingUdhaar": 820,
+      "transactionCount": 1,
+      "lastTransactionAt": "2026-11-26T16:45:49.415Z",
+      "createdAt": "2026-11-10T16:45:49.415Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_1005",
+      "receiptNumber": "VD-2026-0105",
+      "type": "sale",
+      "customerId": "cust_sunita",
+      "customerName": "Sunita Devi",
+      "description": "Atta 10kg, Mustard Oil & Dal",
+      "totalAmount": 2150,
+      "paidAmount": 1500,
+      "udhaarAmount": 650,
+      "paymentMode": "upi",
+      "status": "partial",
+      "rawCommand": "Sunita Devi ko 2150 ka rashan diya, 1500 UPI se mila, baaki udhaar",
+      "createdAt": "2026-11-28T14:45:49.415Z"
+    },
+    {
+      "id": "tx_1004",
+      "receiptNumber": "VD-2026-0104",
+      "type": "sale",
+      "customerId": "cust_rajesh",
+      "customerName": "Rajesh Traders",
+      "description": "Wholesale Tea & Sugar Cartons",
+      "totalAmount": 4800,
+      "paidAmount": 4800,
+      "udhaarAmount": 0,
+      "paymentMode": "bank",
+      "status": "paid",
+      "rawCommand": "Rajesh Traders ko 4800 ka samaan diya, poora bank transfer mila",
+      "createdAt": "2026-11-28T12:45:49.415Z"
+    },
+    {
+      "id": "tx_1003",
+      "receiptNumber": "VD-2026-0103",
+      "type": "sale",
+      "customerId": "cust_mohan",
+      "customerName": "Mohan Kumar",
+      "description": "Basmati Rice & Spices",
+      "totalAmount": 950,
+      "paidAmount": 500,
+      "udhaarAmount": 450,
+      "paymentMode": "cash",
+      "status": "partial",
+      "rawCommand": "Mohan ko 950 ka chawal aur masala diya, 500 cash mila, baaki udhaar",
+      "createdAt": "2026-11-27T16:45:49.415Z"
+    },
+    {
+      "id": "tx_1002",
+      "receiptNumber": "VD-2026-0102",
+      "type": "sale",
+      "customerId": "cust_vikram",
+      "customerName": "Vikram Patel",
+      "description": "Dairy, Biscuits & Household Supplies",
+      "totalAmount": 1920,
+      "paidAmount": 1100,
+      "udhaarAmount": 820,
+      "paymentMode": "cash",
+      "status": "partial",
+      "rawCommand": "Vikram Patel ko 1920 ka samaan diya, 1100 cash mila, 820 udhaar",
+      "createdAt": "2026-11-26T16:45:49.415Z"
+    },
+    {
+      "id": "tx_1001",
+      "receiptNumber": "VD-2026-0101",
+      "type": "sale",
+      "customerId": "cust_mohan",
+      "customerName": "Mohan Kumar",
+      "description": "Monthly Kirana Essentials",
+      "totalAmount": 500,
+      "paidAmount": 500,
+      "udhaarAmount": 0,
+      "paymentMode": "cash",
+      "status": "paid",
+      "rawCommand": "Mohan ko 500 ka kirana samaan diya, 500 cash mila",
+      "createdAt": "2026-11-23T16:45:49.415Z"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv_atta",
+      "sku": "GRN-101",
+      "name": "Sharbati Atta 10kg",
+      "category": "Grains & Flour",
+      "unit": "bag",
+      "unitPrice": 440,
+      "stockQty": 18,
+      "lowStockThreshold": 6,
+      "updatedAt": "2026-11-28T16:45:49.415Z"
+    },
+    {
+      "id": "inv_oil",
+      "sku": "OIL-204",
+      "name": "Kachi Ghani Mustard Oil 1L",
+      "category": "Edible Oils",
+      "unit": "bottle",
+      "unitPrice": 175,
+      "stockQty": 4,
+      "lowStockThreshold": 8,
+      "updatedAt": "2026-11-28T16:45:49.415Z"
+    },
+    {
+      "id": "inv_dal",
+      "sku": "PLS-302",
+      "name": "Unpolished Toor Dal 1kg",
+      "category": "Pulses",
+      "unit": "pack",
+      "unitPrice": 155,
+      "stockQty": 26,
+      "lowStockThreshold": 10,
+      "updatedAt": "2026-11-28T16:45:49.415Z"
+    },
+    {
+      "id": "inv_rice",
+      "sku": "GRN-108",
+      "name": "Basmati Rice Classic 5kg",
+      "category": "Grains & Flour",
+      "unit": "bag",
+      "unitPrice": 540,
+      "stockQty": 5,
+      "lowStockThreshold": 6,
+      "updatedAt": "2026-11-28T16:45:49.415Z"
+    },
+    {
+      "id": "inv_tea",
+      "sku": "BEV-410",
+      "name": "Assam Gold Tea 500g",
+      "category": "Beverages",
+      "unit": "pack",
+      "unitPrice": 280,
+      "stockQty": 14,
+      "lowStockThreshold": 5,
+      "updatedAt": "2026-11-28T16:45:49.415Z"
+    },
+    {
+      "id": "inv_sugar",
+      "sku": "GRN-115",
+      "name": "Refined Sulphur-Free Sugar 1kg",
+      "category": "Essentials",
+      "unit": "pack",
+      "unitPrice": 48,
+      "stockQty": 32,
+      "lowStockThreshold": 10,
+      "updatedAt": "2026-11-28T16:45:49.415Z"
+    }
+  ],
+  "stockMovements": [
+    {
+      "id": "mov_1006",
+      "itemId": "inv_oil",
+      "itemName": "Kachi Ghani Mustard Oil 1L",
+      "sku": "OIL-204",
+      "type": "adjustment",
+      "quantityDelta": -4,
+      "previousQty": 8,
+      "newQty": 4,
+      "unit": "bottle",
+      "reason": "Shelf count reconciliation after weekend rush",
+      "unitPriceAtTime": 175,
+      "createdAt": "2026-11-28T10:45:49.415Z"
+    },
+    {
+      "id": "mov_1005",
+      "itemId": "inv_rice",
+      "itemName": "Basmati Rice Classic 5kg",
+      "sku": "GRN-108",
+      "type": "restock",
+      "quantityDelta": 5,
+      "previousQty": 0,
+      "newQty": 5,
+      "unit": "bag",
+      "reason": "Distributor partial delivery received",
+      "unitPriceAtTime": 540,
+      "createdAt": "2026-11-27T16:45:49.415Z"
+    },
+    {
+      "id": "mov_seed_1",
+      "itemId": "inv_atta",
+      "itemName": "Sharbati Atta 10kg",
+      "sku": "GRN-101",
+      "type": "opening",
+      "quantityDelta": 18,
+      "previousQty": 0,
+      "newQty": 18,
+      "unit": "bag",
+      "reason": "Opening store catalog stock",
+      "unitPriceAtTime": 440,
+      "createdAt": "2026-11-14T16:45:49.415Z"
+    },
+    {
+      "id": "mov_seed_2",
+      "itemId": "inv_oil",
+      "itemName": "Kachi Ghani Mustard Oil 1L",
+      "sku": "OIL-204",
+      "type": "opening",
+      "quantityDelta": 4,
+      "previousQty": 0,
+      "newQty": 4,
+      "unit": "bottle",
+      "reason": "Opening store catalog stock",
+      "unitPriceAtTime": 175,
+      "createdAt": "2026-11-14T16:45:49.415Z"
+    },
+    {
+      "id": "mov_seed_3",
+      "itemId": "inv_dal",
+      "itemName": "Unpolished Toor Dal 1kg",
+      "sku": "PLS-302",
+      "type": "opening",
+      "quantityDelta": 26,
+      "previousQty": 0,
+      "newQty": 26,
+      "unit": "pack",
+      "reason": "Opening store catalog stock",
+      "unitPriceAtTime": 155,
+      "createdAt": "2026-11-14T16:45:49.415Z"
+    },
+    {
+      "id": "mov_seed_4",
+      "itemId": "inv_rice",
+      "itemName": "Basmati Rice Classic 5kg",
+      "sku": "GRN-108",
+      "type": "opening",
+      "quantityDelta": 5,
+      "previousQty": 0,
+      "newQty": 5,
+      "unit": "bag",
+      "reason": "Opening store catalog stock",
+      "unitPriceAtTime": 540,
+      "createdAt": "2026-11-14T16:45:49.415Z"
+    },
+    {
+      "id": "mov_seed_5",
+      "itemId": "inv_tea",
+      "itemName": "Assam Gold Tea 500g",
+      "sku": "BEV-410",
+      "type": "opening",
+      "quantityDelta": 14,
+      "previousQty": 0,
+      "newQty": 14,
+      "unit": "pack",
+      "reason": "Opening store catalog stock",
+      "unitPriceAtTime": 280,
+      "createdAt": "2026-11-14T16:45:49.415Z"
+    },
+    {
+      "id": "mov_seed_6",
+      "itemId": "inv_sugar",
+      "itemName": "Refined Sulphur-Free Sugar 1kg",
+      "sku": "GRN-115",
+      "type": "opening",
+      "quantityDelta": 32,
+      "previousQty": 0,
+      "newQty": 32,
+      "unit": "pack",
+      "reason": "Opening store catalog stock",
+      "unitPriceAtTime": 48,
+      "createdAt": "2026-11-14T16:45:49.415Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "act_1005",
+      "category": "sale",
+      "title": "Sale recorded for Sunita Devi",
+      "detail": "VD-2026-0105 · ₹1,500 received via UPI, ₹650 added to Khata",
+      "amount": 2150,
+      "createdAt": "2026-11-28T14:45:49.415Z"
+    },
+    {
+      "id": "act_1004",
+      "category": "sale",
+      "title": "Sale recorded for Rajesh Traders",
+      "detail": "VD-2026-0104 · ₹4,800 settled in full via Bank Transfer",
+      "amount": 4800,
+      "createdAt": "2026-11-28T12:45:49.415Z"
+    },
+    {
+      "id": "act_1003",
+      "category": "sale",
+      "title": "Sale recorded for Mohan Kumar",
+      "detail": "VD-2026-0103 · ₹500 cash received, ₹450 added to Khata",
+      "amount": 950,
+      "createdAt": "2026-11-27T16:45:49.415Z"
+    }
+  ]
+}

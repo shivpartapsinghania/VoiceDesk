@@ -1,0 +1,6 @@
+{
+  "name": "VoiceDesk",
+  "description": "Voice-first business operating system for Indian retail shop owners to record sales, track partial payments, manage customer udhaar ledgers, and issue digital receipts.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

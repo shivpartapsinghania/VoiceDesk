@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(new URL('..',import.meta.url).pathname);
+const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
+test('sync queue migration creates scoped queue, idempotency and review status',()=>{const m=read('supabase/migrations/0008_offline_sync_queue_foundation.sql');assert.match(m,/unique \(business_id, actor_uid, client_operation_id\)/i);assert.match(m,/status text not null default 'queued'/i);assert.match(m,/enable row level security/i);});
+test('sync API is authenticated, validates allowlist and records review-only decisions',()=>{const s=read('server/sync-api.ts');assert.match(s,/requireAuth/);assert.match(s,/supported\.has\(operationType\)/);assert.match(s,/16 KB/);assert.match(s,/client_operation_id/);assert.match(s,/Owner or manager role required/);assert.match(s,/executionAvailable:false/);assert.match(s,/sync\.queue\.reviewed/);});
+test('Network continuity exposes server sync queue UI but clearly states no replay',()=>{const ui=read('src/components/NetworkContinuityView.tsx');assert.match(ui,/Sync Review Queue/);assert.match(ui,/No business transaction was executed/);assert.match(ui,/reviewSyncItem/);});
+test('server registers sync API and report documents safety boundary',()=>{assert.match(read('server.ts'),/registerSyncApi\(app\)/);const d=read('docs/PHASE141_160_OFFLINE_SYNC_QUEUE.md');assert.match(d,/not execute or replay/);assert.match(d,/No service worker background sync/);});
