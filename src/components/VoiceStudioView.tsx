@@ -725,18 +725,9 @@ export function VoiceStudioView({
         rec.interimResults = true;
         baseCommandBeforeSpeechRef.current = commandText.trim();
 
-        // Request real audio meter only when user initiates recording
-        if (navigator.mediaDevices?.getUserMedia) {
-          navigator.mediaDevices
-            .getUserMedia({ audio: true })
-            .then((stream) => {
-              mediaStreamRef.current = stream;
-              attachRealAudioAnalyser(stream);
-            })
-            .catch(() => {
-              setHasRealAudio(false);
-            });
-        }
+        // SpeechRecognition manages microphone access itself.
+        // Avoid requesting a second microphone stream here.
+        setHasRealAudio(false);
 
         rec.onresult = (event) => {
           if (cancelCaptureRef.current) return;
@@ -1173,6 +1164,13 @@ export function VoiceStudioView({
                   <X className="h-4 w-4" />
                 </button>
               )}
+            </div>
+
+            <div className="rounded-lg border border-sky-400/25 bg-sky-950/20 px-3 py-2 text-xs text-sky-200">
+              <strong>Wispr Flow dictation:</strong> Click inside the command box,
+              activate Wispr Flow, speak in Hindi or Hinglish, review the text,
+              then press Enter to analyze. Wispr Flow types into this field and
+              does not require VoiceDesk microphone permission.
             </div>
 
             {voiceError && (
